@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: "Sora", "Space Grotesk", Georgia, serif;
+  --font-sans: "Manrope", "Aptos", Arial, sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 18% 8%, rgba(255, 209, 102, 0.34), transparent 24%),
+    radial-gradient(circle at 82% 0%, rgba(78, 205, 196, 0.22), transparent 28%),
+    linear-gradient(180deg, #fff3d8 0%, #ffe3c2 42%, #ffd2bc 100%);
+  color: #241928;
+  font-family: var(--font-sans);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: #ff4500;
+  color: #fff9ea;
+}
+
+.stadium-grid {
+  background-image:
+    linear-gradient(rgba(36, 25, 40, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 25, 40, 0.07) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 80%);
+}
+
+.confetti-field {
+  background-image:
+    radial-gradient(circle, rgba(239, 71, 111, 0.4) 0 3px, transparent 4px),
+    radial-gradient(circle, rgba(78, 205, 196, 0.34) 0 2px, transparent 3px),
+    radial-gradient(circle, rgba(255, 90, 42, 0.26) 0 3px, transparent 4px);
+  background-position: 12% 18%, 72% 30%, 88% 76%;
+  background-size: 180px 180px, 220px 220px, 260px 260px;
+}
+
+.on-fire-card {
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#fff9ea, #fff9ea) padding-box,
+    linear-gradient(135deg, #ff5a2a, #ffd166, #ef476f) border-box;
+  animation: flame-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes flame-pulse {
+  0%,
+  100% {
+    box-shadow: 0 10px 28px rgba(255, 90, 42, 0.22), 0 0 0 5px rgba(255, 209, 102, 0.14);
+  }
+
+  50% {
+    box-shadow: 0 18px 42px rgba(255, 90, 42, 0.32), 0 0 0 8px rgba(239, 71, 111, 0.13);
+  }
+}
+
+.reveal-in {
+  animation: reveal-in 560ms ease both;
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
